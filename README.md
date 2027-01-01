@@ -34,3 +34,18 @@ npm run dev
 ## License
 
 Public domain analytical tool. Not legal or financial advice.
+
+## Site structure
+
+- `/` overview and statement of account
+- `/resolution` draft concurrent resolution (text in `src/content/resolution.js`)
+- `/sign-on` community sign-on form (Netlify Forms, form name `sign-on`)
+- `/accounting` parcel-by-parcel model (`src/App.jsx`, data in `src/parcels.js`)
+
+Office details shown in the masthead and footer are in `src/content/office.js`.
+
+## Sign-ons
+
+Submissions arrive in the Netlify dashboard under Forms > sign-on. They are not
+published automatically. After review, add approved names to
+`src/content/signatories.js` and push; the list on `/sign-on` renders from that file.

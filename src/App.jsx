@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { PARCELS, BENCHMARKS, CPI, PRIMARY_SOURCES, CATEGORIES, CATEGORY_COLORS, CATEGORY_LABELS, ALL_PARCEL_IDS } from "./parcels.js";
+import { PARCELS, BENCHMARKS, CPI, PRIMARY_SOURCES, CATEGORIES, CATEGORY_COLORS, CATEGORY_LABELS, ALL_PARCEL_IDS, DEFAULT_PARCEL_IDS, LRB } from "./parcels.js";
 
 var storage = {
   get: function(key) { try { var v = localStorage.getItem(key); return v ? { value: v } : null; } catch(e) { return null; } },
@@ -9,7 +9,12 @@ var storage = {
 function getCPI(y){if(CPI[y])return CPI[y];var ks=Object.keys(CPI).map(Number).sort(function(a,b){return a-b});for(var i=0;i<ks.length-1;i++){if(y>ks[i]&&y<ks[i+1]){var t=(y-ks[i])/(ks[i+1]-ks[i]);return CPI[ks[i]]+t*(CPI[ks[i+1]]-CPI[ks[i]])}}return CPI[ks[ks.length-1]]}
 function fmt(n){if(n>=1e12)return "$"+(n/1e12).toFixed(2)+"T";if(n>=1e9)return "$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return "$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return "$"+(n/1e3).toFixed(1)+"K";return "$"+n.toFixed(2)}
 function fmtFull(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function compute(p,rate,method,interest,sO,eO){var s=sO||p.startYear,e=eO||p.endOverride||2026,yrs=e-s;if(yrs<=0)return{total:0,breakdown:[],years:0,annualBase:0,startYear:s,endYear:e};var ab=p.acres*rate,bd=[],tot=0;for(var y=s;y<e;y++){var r;if(method==="simple")r=ab;else if(method==="compound")r=ab*Math.pow(1+interest/100,y-s);else r=ab*(getCPI(y)/getCPI(s));bd.push({year:y,rent:r});tot+=r}return{total:tot,breakdown:bd,years:yrs,annualBase:ab,startYear:s,endYear:e}}
+var BASE_YEAR=2025;
+// Rates are stated in current (2025) dollars.
+//   simple   = constant 2025 dollars: the same real rent every year (the True Cost report's method)
+//   cpi      = historic dollars: each year's rent deflated by CPI-U to that year, no interest
+//   compound = historic dollars, each year's unpaid rent carried forward at compound interest
+function compute(p,rate,method,interest,sO,eO){var s=sO||p.startYear,e=eO||p.endOverride||2026,yrs=e-s;if(yrs<=0)return{total:0,breakdown:[],years:0,annualBase:0,startYear:s,endYear:e};var ab=p.acres*rate,bd=[],tot=0;for(var y=s;y<e;y++){var r;if(method==="simple")r=ab;else{var hist=ab*(getCPI(y)/getCPI(BASE_YEAR));r=method==="compound"?hist*Math.pow(1+interest/100,(e-1)-y):hist}bd.push({year:y,rent:r});tot+=r}return{total:tot,breakdown:bd,years:yrs,annualBase:ab,startYear:s,endYear:e}}
 
 var CATS = CATEGORIES.map(function(c){return {k:c.key,h:c.heading,c:c.color}});
 
@@ -25,22 +30,22 @@ var COLOR_THEMES={
     barBg:"#c8a96e22",methodBg:"#999",checkBorder:"#444",
   },
   light:{
-    bg:"#f4f1eb",bgAlt:"#eae7e0",bgCard:"#fff",bgInput:"#fff",bgExpand:"#f0ede6",
-    bgParcelOn:"#faf8f4",bgParcelOff:"#f0ede6",bgCustomForm:"#f7f5f0",bgOverlay:"#e8e4dc",
-    text:"#1a1a1a",textMuted:"#555",textFaint:"#777",textFaintest:"#999",textFooter:"#999",
-    accent:"#8b6914",accentText:"#fff",
-    border:"#ddd",borderLight:"#ccc",borderInput:"#bbb",borderFaint:"#e0ddd6",borderDark:"#ddd",
-    navBg:"#f4f1ebee",headerGrad:"linear-gradient(180deg,#fff 0%,#f4f1eb 100%)",
-    link:"#4a6a3e",savedBg:"#eae7e0",savedBorder:"#ddd",shareBg:"#f7f5f0",
-    barBg:"#8b691422",methodBg:"#555",checkBorder:"#bbb",
+    bg:"#ffffff",bgAlt:"#f2f4f7",bgCard:"#fff",bgInput:"#fff",bgExpand:"#f2f4f7",
+    bgParcelOn:"#ffffff",bgParcelOff:"#f7f8fa",bgCustomForm:"#f2f4f7",bgOverlay:"#c9d0da",
+    text:"#10243e",textMuted:"#3d4d63",textFaint:"#56657a",textFaintest:"#66748a",textFooter:"#66748a",
+    accent:"#a3262a",accentText:"#fff",
+    border:"#d5dbe3",borderLight:"#c9d0da",borderInput:"#8d99a9",borderFaint:"#e4e8ee",borderDark:"#e4e8ee",
+    navBg:"#fffffff2",headerGrad:"#fff",
+    link:"#1f4e8c",savedBg:"#f2f4f7",savedBorder:"#d5dbe3",shareBg:"#f2f4f7",
+    barBg:"#a3262a2b",methodBg:"#10243e",checkBorder:"#8d99a9",
   },
 };
 
 var FONT_THEMES={
   mono:{
-    fontBody:"'DM Mono','IBM Plex Mono','Courier New',monospace",
-    fontMono:"'DM Mono',monospace",
-    fontDisplay:"'DM Serif Display',Georgia,serif",
+    fontBody:"'Source Sans 3','Helvetica Neue',Arial,sans-serif",
+    fontMono:"'IBM Plex Mono','Courier New',monospace",
+    fontDisplay:"'Source Serif 4',Georgia,serif",
   },
   helvetica:{
     fontBody:"'Helvetica Neue',Helvetica,Arial,sans-serif",
@@ -50,21 +55,19 @@ var FONT_THEMES={
 };
 
 export default function App(){
-  var [colorMode,setColorMode]=useState(function(){var s=storage.get("br3-color");return s?s.value:"dark"});
-  var [fontMode,setFontMode]=useState(function(){var s=storage.get("br3-font");return s?s.value:"mono"});
-  var [fontScale,setFontScale]=useState(function(){var s=storage.get("br3-fontscale");return s?parseFloat(s.value):1});
+  var colorMode="light";
+  var fontMode="mono";
+  var [fontScale,setFontScale]=useState(function(){var s=storage.get("br3-fontscale");return s?parseFloat(s.value):1.2});
   var C=COLOR_THEMES[colorMode]||COLOR_THEMES.dark;
   var F=FONT_THEMES[fontMode]||FONT_THEMES.mono;
   var T=Object.assign({},C,F);
   var fs=function(size){return Math.round(size*fontScale)};
-  var toggleColor=function(){var next=colorMode==="dark"?"light":"dark";setColorMode(next);storage.set("br3-color",next)};
-  var toggleFont=function(){var next=fontMode==="mono"?"helvetica":"mono";setFontMode(next);storage.set("br3-font",next)};
   var adjustFont=function(delta){var next=Math.min(1.4,Math.max(0.8,Math.round((fontScale+delta)*10)/10));setFontScale(next);storage.set("br3-fontscale",String(next))};
 
-  var [selected,setSelected]=useState(ALL_PARCEL_IDS);
-  var [rateKey,setRateKey]=useState("agricultural");
+  var [selected,setSelected]=useState(DEFAULT_PARCEL_IDS);
+  var [rateKey,setRateKey]=useState("truecost_kwajalein");
   var [customRate,setCustomRate]=useState(300);
-  var [method,setMethod]=useState("cpi");
+  var [method,setMethod]=useState("simple");
   var [interest,setInterest]=useState(3.5);
   var [sOverride,setSOverride]=useState("");
   var [eOverride,setEOverride]=useState("");
@@ -122,9 +125,8 @@ export default function App(){
     if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
   };
 
-  useEffect(function(){document.body.style.background=T.bg;document.documentElement.style.background=T.bg},[colorMode]);
 
-  useEffect(function(){(async function(){try{var r=storage.get("br3-saved");if(r&&r.value)setSaved(JSON.parse(r.value))}catch(e){}try{var r2=storage.get("br3-custom");if(r2&&r2.value){var cp=JSON.parse(r2.value);setCustomParcels(cp);setSelected(function(prev){return ALL_PARCEL_IDS.concat(cp.map(function(p){return p.id}))})}}catch(e){}})()},[]);
+  useEffect(function(){(async function(){try{var r=storage.get("br3-saved");if(r&&r.value)setSaved(JSON.parse(r.value))}catch(e){}try{var r2=storage.get("br3-custom");if(r2&&r2.value){var cp=JSON.parse(r2.value);setCustomParcels(cp);setSelected(function(prev){return DEFAULT_PARCEL_IDS.concat(cp.map(function(p){return p.id}))})}}catch(e){}})()},[]);
 
   useEffect(function(){
     if(!showTreemap&&!detailParcel)return;
@@ -322,7 +324,7 @@ export default function App(){
     return parts;
   };
 
-  var genShare=function(){var t="BACK RENT COMPUTATION - FEDERAL-SEIZED CEDED LANDS\nState of Hawaii - "+new Date().toLocaleDateString()+"\n"+"=".repeat(52)+"\n\nMethod: "+(method==="simple"?"Flat":method==="compound"?"Compound ("+interest+"%)":"CPI-Adjusted")+"\nRate: "+rateLabel+" - $"+rate.toFixed(2)+"/acre/year\n\n";CATS.forEach(function(cat){var cr=results.filter(function(r){return r.parcel.category===cat.k});if(!cr.length)return;t+="-- "+cat.h+" "+"-".repeat(Math.max(0,40-cat.h.length))+"\n";cr.forEach(function(r){t+="  > "+r.parcel.name+"\n    "+r.parcel.acres.toLocaleString()+" ac - "+r.parcel.island+" - "+r.result.startYear+"-"+r.result.endYear+"\n    Owed: "+fmtFull(r.result.total)+"\n\n"})});t+="=".repeat(52)+"\nFEDERAL-OWNED: "+fedAcres.toLocaleString()+" ac\nSTATE-LEASED:  "+leaseAcres.toLocaleString()+" ac\nRETURNED:      "+retAcres.toLocaleString()+" ac\nTOTAL ACREAGE: "+totalAcres.toLocaleString()+" ac\nTOTAL PAID:    "+fmtFull(totalPaid)+"\nBACK RENT:     "+fmtFull(grandTotal)+"\n\nSOURCES: EO 11167, EO 11166, EO 11165, 1969 Historical Analysis Table 9,\nDLNR 2026 Leg Report, HMLUMP 2021, Admission Act Sec 5(b)(d)(f)\n";setShareText(t)};
+  var genShare=function(){var t="BACK RENT ACCOUNTING - CROWN AND GOVERNMENT LANDS HELD FOR MILITARY USE\nHawaii - "+new Date().toLocaleDateString()+"\n"+"=".repeat(52)+"\n\nMethod: "+(method==="simple"?"Constant 2025 dollars, no interest":method==="compound"?"Historic dollars, compound interest ("+interest+"%)":"Historic dollars (CPI-U), no interest")+"\nRate: "+rateLabel+" - $"+rate.toFixed(2)+"/acre/year\n\n";CATS.forEach(function(cat){var cr=results.filter(function(r){return r.parcel.category===cat.k});if(!cr.length)return;t+="-- "+cat.h+" "+"-".repeat(Math.max(0,40-cat.h.length))+"\n";cr.forEach(function(r){t+="  > "+r.parcel.name+"\n    "+r.parcel.acres.toLocaleString()+" ac - "+r.parcel.island+" - "+r.result.startYear+"-"+r.result.endYear+"\n    Owed: "+fmtFull(r.result.total)+"\n\n"})});t+="=".repeat(52)+"\nSET ASIDE:     "+fedAcres.toLocaleString()+" ac\nSTATE-LEASED:  "+leaseAcres.toLocaleString()+" ac\nRETURNED:      "+retAcres.toLocaleString()+" ac\nTOTAL ACREAGE: "+totalAcres.toLocaleString()+" ac\nTOTAL PAID:    "+fmtFull(totalPaid)+"\nEST. UNPAID:   "+fmtFull(grandTotal)+"\n\nSOURCES: EO 11167, EO 11166, EO 11165, LRB Report No. 5 (1969) Part II,\nThe True Cost of the U.S. Military in Hawaii (IPS, 2026),\nDLNR 2026 Leg Report, HMLUMP 2021, Admission Act Sec 5(b)(d)(f)\n";setShareText(t)};
 
   var filtered=filter==="all"?allParcels:allParcels.filter(function(p){return p.category===filter});
 
@@ -333,8 +335,7 @@ export default function App(){
   var B2={background:"transparent",color:T.accent,border:"1px solid "+T.accent,padding:"8px 18px",fontFamily:T.fontMono,fontSize:fs(12),cursor:"pointer",letterSpacing:"0.05em",textTransform:"uppercase"};
 
   return (
-    <div style={{minHeight:"100vh",background:T.bg,color:T.text,fontFamily:T.fontBody,transition:"background 0.2s,color 0.2s"}}>
-      <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+    <div style={{background:T.bg,color:T.text,fontFamily:T.fontBody}}>
       <style>{"\
 .src-link{color:"+T.link+";text-decoration:none;border-bottom:1px dotted "+T.link+"66;cursor:pointer}\
 .src-link:hover{border-bottom-style:solid}\
@@ -350,19 +351,28 @@ export default function App(){
 .formula-row{color:"+T.textMuted+";margin-bottom:4px}\
 "}</style>
 
-      <header style={{borderBottom:"1px solid "+T.borderLight,padding:"28px 32px",background:T.headerGrad}}>
-        <div style={{maxWidth:1020,margin:"0 auto"}}>
-          <div style={{color:T.accent,fontSize:fs(10),letterSpacing:"0.2em",textTransform:"uppercase",marginBottom:8}}>Financial Analysis - Public Record</div>
-          <h1 style={{fontFamily:T.fontDisplay,fontSize:fs(28),fontWeight:400,color:T.text,margin:0}}>Back Rent Computation</h1>
-          <h2 style={{fontFamily:T.fontDisplay,fontSize:fs(18),fontWeight:400,color:T.textMuted,margin:"4px 0 0"}}>Federal-Seized & State-Leased Ceded Public Trust Lands - Hawaii</h2>
-          <div style={{color:T.textFaint,fontSize:fs(11),marginTop:12,lineHeight:1.6,maxWidth:720}}>From 1900 to statehood in 1959, the federal government acquired {totalAcres.toLocaleString()} acres of Crown and Government land for military purposes. No compensation was provided for this taking. The purpose of this website is to facilitate a public accounting of unpaid back rent for these lands.</div>
+      <header style={{padding:"36px 32px 20px"}}>
+        <div style={{maxWidth:956,margin:"0 auto"}}>
+          <h1 style={{fontFamily:T.fontDisplay,fontSize:34,fontWeight:500,color:T.text,margin:0,letterSpacing:"-0.01em"}}>The accounting</h1>
+          <p style={{color:T.textMuted,fontSize:17,marginTop:10,lineHeight:1.55,maxWidth:"68ch"}}>A parcel-by-parcel estimate of rent unpaid on Crown and Government lands held for military use. Choose a rental rate and a method; every figure links to its source. Rates are in 2025 dollars.</p>
+          <table className="lrb-table" style={{marginTop:22,borderCollapse:"collapse",width:"100%",maxWidth:760,fontSize:15,color:T.text}}>
+            <caption style={{textAlign:"left",color:T.textMuted,fontSize:14,paddingBottom:8}}>How this inventory compares with the Legislative Reference Bureau's 1969 count (<a className="src-link" href={LRB.url} target="_blank" rel="noopener noreferrer">Report No. 5, Part II</a>)</caption>
+            <thead><tr><th>Category</th><th>LRB, acres</th><th>This inventory, acres</th></tr></thead>
+            <tbody>
+              <tr><td>Set aside, in federal ownership after 1964</td><td>{Math.round(LRB.setAsideAfter1964).toLocaleString()}</td><td>{PARCELS.filter(function(p){return p.category==="federal"&&p.cededLand!==false}).reduce(function(a,p){return a+p.acres},0).toLocaleString()}</td></tr>
+              <tr><td>Leased from the State in 1964, $1 per lease</td><td>{Math.round(LRB.leasedBack1964).toLocaleString()}</td><td>{PARCELS.filter(function(p){return p.category==="leased"}).reduce(function(a,p){return a+p.acres},0).toLocaleString()}</td></tr>
+              <tr><td>Fee simple (purchased, condemned or donated)</td><td>{Math.round(LRB.feeSimple).toLocaleString()}</td><td>{PARCELS.filter(function(p){return p.cededLand===false}).reduce(function(a,p){return a+p.acres},0).toLocaleString()} listed, not counted</td></tr>
+            </tbody>
+          </table>
+          <p style={{color:T.textFaint,fontSize:14,marginTop:8,maxWidth:"68ch",lineHeight:1.5}}>The inventory is incomplete: it does not yet account for every set-aside acre the Bureau counted. Parcels flagged "title under review" may include fee land.</p>
         </div>
+        <style>{".lrb-table th,.lrb-table td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid "+T.border+";font-variant-numeric:tabular-nums}.lrb-table th{font-weight:600;font-size:13px;color:"+T.textMuted+"}.lrb-table td:nth-child(n+2),.lrb-table th:nth-child(n+2){text-align:right;padding-right:0;padding-left:14px;white-space:nowrap}"}</style>
       </header>
 
 
       {/* STICKY NAV — collapses to hamburger on small screens */}
       <nav style={{position:"sticky",top:0,zIndex:100,background:T.navBg,backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",borderBottom:"1px solid "+T.border,padding:"0 32px"}}>
-        <div style={{maxWidth:1020,margin:"0 auto",display:"flex",alignItems:"center",gap:0,minHeight:42}}>
+        <div style={{maxWidth:956,margin:"0 auto",display:"flex",alignItems:"center",gap:0,minHeight:42}}>
           {/* Hamburger toggle — visible only on small screens via CSS class */}
           <button className="nav-hamburger" onClick={function(){setNavOpen(!navOpen)}} style={{background:"none",border:"none",color:T.textMuted,fontSize:20,cursor:"pointer",padding:"6px 8px 6px 0",display:"none",fontFamily:"monospace"}}>{navOpen?"\u2715":"\u2630"}</button>
           {/* Total always visible on mobile */}
@@ -385,8 +395,6 @@ export default function App(){
             <button onClick={function(){setShowTreemap(true)}} title="Land distribution treemap" style={{background:"none",border:"1px solid "+T.borderInput,color:T.textMuted,padding:"0 8px",height:26,cursor:"pointer",fontFamily:T.fontMono,fontSize:fs(9),letterSpacing:"0.04em",textTransform:"uppercase",display:"flex",alignItems:"center"}}>Map</button>
             <button className="nav-desktop-btn" onClick={function(){adjustFont(-0.1)}} title="Decrease text size" style={{background:"none",border:"1px solid "+T.borderInput,color:T.textMuted,width:26,height:26,cursor:"pointer",fontFamily:T.fontMono,fontSize:11,display:"flex",alignItems:"center",justifyContent:"center",padding:0,opacity:fontScale<=0.8?0.3:1}}>A-</button>
             <button className="nav-desktop-btn" onClick={function(){adjustFont(0.1)}} title="Increase text size" style={{background:"none",border:"1px solid "+T.borderInput,color:T.textMuted,width:26,height:26,cursor:"pointer",fontFamily:T.fontMono,fontSize:11,display:"flex",alignItems:"center",justifyContent:"center",padding:0,opacity:fontScale>=1.4?0.3:1}}>A+</button>
-            <button onClick={toggleColor} title={colorMode==="dark"?"Switch to light mode":"Switch to dark mode"} style={{background:"none",border:"1px solid "+T.borderInput,color:T.textMuted,width:26,height:26,cursor:"pointer",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",padding:0}}>{colorMode==="dark"?"\u2600":"\u263D"}</button>
-            <button className="nav-desktop-btn" onClick={toggleFont} title={fontMode==="mono"?"Switch to Helvetica":"Switch to Mono"} style={{background:"none",border:"1px solid "+T.borderInput,color:fontMode==="helvetica"?T.accent:T.textMuted,width:26,height:26,cursor:"pointer",fontSize:11,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",padding:0,fontFamily:FONT_THEMES.helvetica.fontBody}}>H</button>
           </div>
         </div>
         {/* Responsive CSS */}
@@ -396,7 +404,7 @@ export default function App(){
 .nav-mobile-total{display:block!important}\
 .nav-desktop-total{display:none!important}\
 .nav-desktop-btn{display:none!important}\
-.nav-items{display:none!important;flex-direction:column;position:absolute;top:42px;left:0;right:0;background:"+T.bg+";border-bottom:1px solid rgba(128,128,128,0.2);padding:4px 0;z-index:101;box-shadow:0 4px 12px rgba(0,0,0,0.3)}\
+.nav-items{display:none!important;flex-direction:column;position:absolute;top:42px;left:0;right:0;background:"+T.bg+";border-bottom:1px solid rgba(128,128,128,0.2);padding:4px 0;z-index:101;box-shadow:0 4px 12px rgba(16,36,62,0.12)}\
 .nav-items.nav-open{display:flex!important}\
 .nav-items button{text-align:left;padding:10px 24px!important;border-bottom:none!important}\
 }"}</style>
@@ -405,8 +413,8 @@ export default function App(){
       <main style={{maxWidth:1020,margin:"0 auto",padding:"24px 32px 60px"}}>
 
         {/* SUMMARY BAR */}
-        <div id="section-summary" style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:1,background:T.bgOverlay,border:"1px solid "+T.border,marginBottom:24,scrollMarginTop:52}}>
-          {[{l:"Federal-Owned",v:fedAcres.toLocaleString()+" ac"},{l:"State-Leased",v:leaseAcres.toLocaleString()+" ac"},{l:"Returned",v:retAcres.toLocaleString()+" ac"},{l:"Total Acreage",v:totalAcres.toLocaleString()+" ac"},{l:"Total Paid",v:fmtFull(totalPaid)},{l:"Back Rent Owed",v:fmt(grandTotal),hi:true}].map(function(x,i){
+        <div id="section-summary" className="summary-grid" style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:1,background:T.bgOverlay,border:"1px solid "+T.border,marginBottom:24,scrollMarginTop:52}}>
+          {[{l:"Set aside",v:fedAcres.toLocaleString()+" ac"},{l:"State lease",v:leaseAcres.toLocaleString()+" ac"},{l:"Returned",v:retAcres.toLocaleString()+" ac"},{l:"Total Acreage",v:totalAcres.toLocaleString()+" ac"},{l:"Rent paid",v:fmtFull(totalPaid)},{l:"Estimated rent unpaid",v:fmt(grandTotal),hi:true}].map(function(x,i){
             return <div key={i} style={{background:T.bgAlt,padding:"14px 10px",textAlign:"center"}}>
               <div style={{color:T.textFaint,fontSize:fs(9),textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:5}}>{x.l}</div>
               <div style={{color:x.hi?T.accent:T.text,fontSize:x.hi?fs(22):fs(15),fontWeight:700}}>{x.v}</div>
@@ -429,10 +437,11 @@ export default function App(){
               <div>
                 <label style={L}>Computation Method</label>
                 <select style={S} value={method} onChange={function(e){setMethod(e.target.value)}}>
-                  <option value="simple">Flat Annual (no adjustment)</option>
-                  <option value="compound">Compound Interest</option>
-                  <option value="cpi">CPI-Adjusted (BLS CPI-U)</option>
+                  <option value="simple">Constant 2025 dollars, no interest</option>
+                  <option value="cpi">Historic dollars (CPI-U), no interest</option>
+                  <option value="compound">Historic dollars with compound interest</option>
                 </select>
+                <div style={{color:T.textFaintest,fontSize:fs(10),marginTop:4}}>{method==="simple"?"The same real rent every year. This is the method used in the True Cost report.":method==="cpi"?"Each year's rent restated in that year's dollars, then added up. A floor: it ignores the time value of money.":"Each year's rent in that year's dollars, carried forward to today at the interest rate below."}</div>
               </div>
             </div>
             {rateKey==="custom"&&<div style={{marginBottom:16}}><label style={L}>Custom Rate ($/acre/year)</label><input style={Object.assign({},I,{width:160})} type="number" value={customRate} onChange={function(e){setCustomRate(parseFloat(e.target.value)||0)}}/></div>}
@@ -440,7 +449,7 @@ export default function App(){
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 2fr",gap:20}}>
               <div><label style={L}>Override Start Year</label><input style={I} type="number" placeholder="Per-parcel default" value={sOverride} onChange={function(e){setSOverride(e.target.value)}}/></div>
               <div><label style={L}>Override End Year</label><input style={I} type="number" placeholder="Default: 2026" value={eOverride} onChange={function(e){setEOverride(e.target.value)}}/></div>
-              <div style={{display:"flex",alignItems:"flex-end"}}><div style={{color:T.textFaintest,fontSize:fs(11),lineHeight:1.5,paddingBottom:6}}>Leave blank to use each parcel's acquisition date.</div></div>
+              <div style={{display:"flex",alignItems:"flex-end"}}><div style={{color:T.textFaintest,fontSize:fs(11),lineHeight:1.5,paddingBottom:6}}>Leave blank to count from each parcel's date of taking through 2025.</div></div>
             </div>
           </div>
         </section>
@@ -448,7 +457,7 @@ export default function App(){
         {/* COMBINED PARCEL LIST + RESULTS */}
         <section id="section-parcels" style={{marginBottom:24,scrollMarginTop:52}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12,flexWrap:"wrap",gap:8}}>
-            <h3 style={{color:T.accent,fontSize:fs(12),letterSpacing:"0.15em",textTransform:"uppercase",margin:0}}>Parcels & Computed Back Rent</h3>
+            <h3 style={{color:T.accent,fontSize:fs(12),letterSpacing:"0.15em",textTransform:"uppercase",margin:0}}>Parcels and estimated rent unpaid</h3>
             <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
               {[["all","All"],["federal","Federal"],["leased","Leased"],["returned","Returned"]].map(function(pair){
                 return <button key={pair[0]} onClick={function(){setFilter(pair[0])}} style={Object.assign({},B2,{padding:"4px 10px",fontSize:fs(10),background:filter===pair[0]?T.accent+"11":"transparent"})}>{pair[1]}</button>
@@ -519,7 +528,7 @@ export default function App(){
                           {p.sources.map(function(src,si){return src.url?<a key={si} href={src.url} target="_blank" rel="noopener noreferrer" onClick={function(e){e.stopPropagation()}} style={{fontSize:fs(9),color:T.link,textDecoration:"none",borderBottom:"1px dotted "+T.link+"44"}}>{src.label}</a>:<span key={si} style={{fontSize:fs(9),color:T.link}}>{src.label}</span>})}
                         </div>}
                         <div style={{display:"flex",gap:6}}>
-                          <button onClick={function(e){e.stopPropagation();openDetail(p.id)}} style={{background:"none",border:"1px solid "+T.borderLight,color:T.accent,padding:"2px 8px",fontSize:fs(9),cursor:"pointer",fontFamily:T.fontMono}}>Detail →</button>
+                          <button onClick={function(e){e.stopPropagation();openDetail(p.id)}} style={{background:"none",border:"1px solid "+T.borderLight,color:T.accent,padding:"2px 8px",fontSize:fs(9),cursor:"pointer",fontFamily:T.fontMono}}>Detail</button>
                           <button onClick={function(e){e.stopPropagation();setExpandedParcel(isExpanded?null:p.id)}} style={{background:"none",border:"1px solid "+T.borderLight,color:T.textFaint,padding:"2px 8px",fontSize:fs(9),cursor:"pointer",fontFamily:T.fontMono}}>{isExpanded?"Hide":"Show"} year-by-year</button>
                         </div>
                       </div>
@@ -538,7 +547,7 @@ export default function App(){
                           {p.cercla.contaminants&&p.cercla.contaminants.length>0&&<div style={{display:"flex",flexWrap:"wrap",gap:2,marginTop:2}}>
                             {p.cercla.contaminants.map(function(c,ci){return <span key={ci} style={{fontSize:fs(8),padding:"1px 4px",color:T.textMuted,border:"1px solid "+T.borderLight}}>{c}</span>})}
                           </div>}
-                          {p.cercla.url&&<a href={p.cercla.url} target="_blank" rel="noopener noreferrer" onClick={function(e){e.stopPropagation()}} style={{fontSize:fs(8),color:T.link,textDecoration:"none",borderBottom:"1px dotted "+T.link+"44",display:"inline-block",marginTop:3}}>EPA CERCLIS Record →</a>}
+                          {p.cercla.url&&<a href={p.cercla.url} target="_blank" rel="noopener noreferrer" onClick={function(e){e.stopPropagation()}} style={{fontSize:fs(8),color:T.link,textDecoration:"none",borderBottom:"1px dotted "+T.link+"44",display:"inline-block",marginTop:3}}>EPA record</a>}
                         </div>
                       })()}
                     </div>
@@ -550,6 +559,7 @@ export default function App(){
 @media(max-width:640px){\
 .parcel-expand-row{flex-direction:column!important}\
 .parcel-cercla-box{width:100%!important}\
+.summary-grid{grid-template-columns:repeat(2,1fr)!important}\
 }"}</style>
                   </div>}
                 </div>
@@ -579,10 +589,10 @@ export default function App(){
         <section id="section-methodology" style={{scrollMarginTop:52}}>
           <h3 style={{color:T.accent,fontSize:fs(12),letterSpacing:"0.15em",textTransform:"uppercase",marginBottom:12}}>Methodology & Sources</h3>
           <div style={{background:T.bgAlt,border:"1px solid "+T.border,padding:20,color:T.textFaint,fontSize:fs(12),lineHeight:1.7}}>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Federal-owned parcel data.</strong> Section 5(d) parcels verified against Table 9 of "Public Land Policy in Hawaii: An Historical Analysis" (1969): EO 11167 (PTA, 84,057 ac), EO 11166 (Makua, 3,236 ac), EO 11165 (Fort Shafter, 0.5 ac). 65-year leases per Table 9: Lualualei (57.8 ac), Makua (1,509.6 ac), PTA (22,971 ac), Kawailewa (4,401.4 ac), Kahuku (1,150 ac), Kuaekala (86.4 ac). Pre-statehood C-2 set-asides include Schofield (17,725 ac), JBPHH (~12,200 ac), MCBH (~2,951 ac), Wheeler (~1,389 ac), Lualualei (~8,200 ac), Bellows (~1,500 ac), PMRF (~3,600 ac). C-1B at statehood: 117,412.74 ac. Total federal at statehood: 432,725.91 ac.</p>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Rental benchmarks.</strong> Hawaii Dept of Agriculture 2024 cash rents. USDA NASS/ERS 2025 Pacific region values. Cap-rate analysis (2.5%-10%) on assessed land values.</p>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>CPI data.</strong> BLS CPI-U annual average (1982-84=100). Pre-1964 values from historical tables. 2025-2026 projected.</p>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Limitations.</strong> Estimates for analytical/advocacy purposes. Not legal advice or appraisal. Does not account for remediation costs, cultural destruction, UXO clearance, depleted uranium, Red Hill damages, or ecological losses.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Acreage.</strong> The 1964 set-asides and leases follow Table 9 of the Legislative Reference Bureau's "Public Land Policy in Hawaii: An Historical Analysis" (Report No. 5, 1969): EO 11167 (Pōhakuloa; the order says 84,057 ac, Table 9 prints 84,000.057), EO 11166 (Mākua, 3,236 ac), EO 11165 (Fort Shafter, 0.5 ac); leases at Lualualei (57.8 ac), Mākua (1,509.6 ac), Pōhakuloa (22,971 ac), Kawailewa (4,401.4 ac), Kahuku (1,150 ac) and Kuaokalā (86.4 ac). The Bureau counted 117,412.74 acres held by the Department of Defense under Territorial permit at statehood, and 145,746.96 acres of set-aside land in federal ownership on August 21, 1964. Installation acreages for the older reservations come from base records and secondary sources and are marked firm or approximate.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Rental rates.</strong> The default rates are the three per-acre values in chapter 8 of "The True Cost of the U.S. Military in Hawaiʻi" (Institute for Policy Studies, 2026). Lower benchmarks from Hawaiʻi Department of Agriculture cash rents and cap-rate analysis are offered for comparison. All rates are treated as 2025 dollars.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Method.</strong> The default holds rent constant in 2025 dollars. The historic-dollar methods restate each year's rent with BLS CPI-U (1982-84=100; 2025-2026 projected), with or without compound interest.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Limitations.</strong> These are estimates, not an appraisal or legal advice. Does not account for remediation costs, cultural destruction, UXO clearance, depleted uranium, Red Hill damages, or ecological losses.</p>
             <div style={{marginTop:16,borderTop:"1px solid "+T.borderLight,paddingTop:12}}>
               <div style={{color:T.methodBg,fontSize:fs(11),fontWeight:600,marginBottom:8}}>PRIMARY SOURCE DOCUMENTS</div>
               <div style={{display:"flex",flexDirection:"column",gap:4}}>
@@ -593,15 +603,12 @@ export default function App(){
         </section>
       </main>
 
-      <footer style={{borderTop:"1px solid "+T.border,padding:"16px 32px",textAlign:"center",color:T.textFooter,fontSize:fs(10)}}>
-        Public domain analytical tool. Data from EO 11167, EO 11166, EO 11165, 1969 Historical Analysis, DLNR records, HMLUMP 2021, Federal Register. Not legal or financial advice.
-      </footer>
 
       {/* TREEMAP MODAL */}
       {showTreemap&&(function(){
         var TW=960,TH=540;
         var tm=computeTreemap(allParcels,TW,TH);
-        return <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.75)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={function(){setShowTreemap(false);setHoverParcel(null)}}>
+        return <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(16,36,62,0.55)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={function(){setShowTreemap(false);setHoverParcel(null)}}>
           <div style={{background:T.bgCard,border:"1px solid "+T.borderLight,maxWidth:1040,width:"95vw",maxHeight:"90vh",overflow:"auto",padding:0}} onClick={function(e){e.stopPropagation()}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 20px",borderBottom:"1px solid "+T.border}}>
               <div>
@@ -623,8 +630,8 @@ export default function App(){
                     border:"2px solid "+g.cat.c+"44",
                   }}>
                     <div style={{position:"absolute",top:3,left:5,zIndex:2,pointerEvents:"none"}}>
-                      <div style={{color:g.cat.c,fontSize:fs(9),fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",textShadow:"0 1px 3px rgba(0,0,0,0.5)"}}>{CATEGORY_LABELS[g.cat.k]}</div>
-                      <div style={{color:g.cat.c,fontSize:fs(8),opacity:0.7,textShadow:"0 1px 3px rgba(0,0,0,0.5)"}}>{g.totalAcres.toLocaleString()} ac</div>
+                      <div style={{color:g.cat.c,fontSize:fs(9),fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",textShadow:"none"}}>{CATEGORY_LABELS[g.cat.k]}</div>
+                      <div style={{color:g.cat.c,fontSize:fs(8),opacity:0.7,textShadow:"none"}}>{g.totalAcres.toLocaleString()} ac</div>
                     </div>
                   </div>
                 })}
@@ -671,7 +678,7 @@ export default function App(){
                     background:T.bgCard,border:"1px solid "+T.borderLight,
                     padding:"8px 12px",zIndex:10,pointerEvents:"none",
                     minWidth:180,maxWidth:260,
-                    boxShadow:"0 4px 16px rgba(0,0,0,0.4)",
+                    boxShadow:"0 4px 16px rgba(16,36,62,0.18)",
                   }}>
                     <div style={{color:T.text,fontSize:fs(12),fontWeight:700,lineHeight:1.3}}>{hr.parcel.name}</div>
                     <div style={{color:T.textMuted,fontSize:fs(10),marginTop:2}}>{hr.parcel.island} · {hr.parcel.acres.toLocaleString()} acres</div>
@@ -711,7 +718,7 @@ export default function App(){
         var prevP=idx>0?catParcels[idx-1]:null;
         var nextP=idx<catParcels.length-1?catParcels[idx+1]:null;
 
-        return <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.75)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={function(){setDetailParcel(null)}}>
+        return <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(16,36,62,0.55)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={function(){setDetailParcel(null)}}>
           <div style={{background:T.bgCard,border:"1px solid "+T.borderLight,maxWidth:720,width:"95vw",maxHeight:"90vh",overflow:"auto",padding:0}} onClick={function(e){e.stopPropagation()}}>
             {/* Header */}
             <div style={{borderBottom:"2px solid "+cat.c+"44",padding:"20px 24px"}}>
@@ -742,7 +749,7 @@ export default function App(){
                   <div style={{color:T.textFaintest,fontSize:fs(9)}}>{res.startYear}–{res.endYear}</div>
                 </div>
                 <div style={{background:T.bgAlt,padding:"12px 14px",textAlign:"center"}}>
-                  <div className="section-label" style={{marginBottom:4}}>Back Rent Owed</div>
+                  <div className="section-label" style={{marginBottom:4}}>Estimated rent unpaid</div>
                   <div style={{color:T.accent,fontSize:fs(18),fontWeight:700}}>{fmt(res.total)}</div>
                   <div style={{color:T.textFaintest,fontSize:fs(9)}}>{fmtFull(res.annualBase)}/yr</div>
                 </div>
@@ -756,7 +763,7 @@ export default function App(){
                     <span className="formula-label">Annual base rent</span> = {p.acres.toLocaleString()} acres × ${rate.toLocaleString()}/ac/yr = <span className="formula-value">{fmtFull(res.annualBase)}/yr</span>
                   </div>
                   <div className="formula-row">
-                    <span className="formula-label">Method</span> = {method==="simple"?"Flat annual (no adjustment)":method==="compound"?"Compound interest ("+interest+"%/yr)":<span>CPI-adjusted (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="src-link">BLS CPI-U</a>)</span>}
+                    <span className="formula-label">Method</span> = {method==="simple"?"Constant 2025 dollars, no interest":method==="compound"?<span>Historic dollars (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="src-link">BLS CPI-U</a>) with compound interest at {interest}% a year</span>:<span>Historic dollars (<a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="src-link">BLS CPI-U</a>), no interest</span>}
                   </div>
                   <div className="formula-row">
                     <span className="formula-label">Period</span> = {res.startYear}–{res.endYear} ({res.years} years)
@@ -765,13 +772,13 @@ export default function App(){
                     <span className="formula-label">Total</span> = {fmtFull(res.annualBase)} × {res.years} yrs = <span className="formula-total">{fmtFull(res.total)}</span>
                   </div>}
                   {method==="compound"&&<div className="formula-row">
-                    <span className="formula-label">Total</span> = {"Σ"} {fmtFull(res.annualBase)} × (1 + {interest}%)<sup>n</sup> for n=0…{res.years-1} = <span className="formula-total">{fmtFull(res.total)}</span>
+                    <span className="formula-label">Total</span> = {"Σ"} {fmtFull(res.annualBase)} × CPI(year)/CPI(2025) × (1 + {interest}%)<sup>{res.endYear-1} − year</sup> = <span className="formula-total">{fmtFull(res.total)}</span>
                   </div>}
                   {method==="cpi"&&<div className="formula-row">
-                    <span className="formula-label">Total</span> = {"Σ"} {fmtFull(res.annualBase)} × <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="src-link">CPI(year)</a>/CPI({res.startYear}) = <span className="formula-total">{fmtFull(res.total)}</span>
+                    <span className="formula-label">Total</span> = {"Σ"} {fmtFull(res.annualBase)} × <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer" className="src-link">CPI(year)</a>/CPI(2025) = <span className="formula-total">{fmtFull(res.total)}</span>
                   </div>}
                   <div style={{color:T.textFaintest,fontSize:fs(9),marginTop:6}}>
-                    Rate: <a href="https://www.nass.usda.gov/Publications/Todays_Reports/reports/land0823.pdf" target="_blank" rel="noopener noreferrer" className="src-link">{rateLabel}</a>
+                    Rate: {rateLabel}. {rateKey!=="custom"?BENCHMARKS[rateKey].source:""}
                   </div>
                 </div>
               </div>
@@ -780,7 +787,7 @@ export default function App(){
               <div style={{marginBottom:16}}>
                 <div className="section-label">Acquisition</div>
                 <div style={{color:T.text,fontSize:fs(12)}}>{linkifyText(p.acquisitionMethod)}</div>
-                <div className="meta-text">Acquired {p.acquisitionYear} · Zoning: {p.zoning||"—"} · {p.cededLand?<a href="https://www.law.cornell.edu/topn/hawaii_admission_act" target="_blank" rel="noopener noreferrer" className="src-link">Ceded land</a>:"Not ceded"}{p.leaseEnd?" · Lease expires "+p.leaseEnd:""}{p.leaseCost!=null?" · Paid: $"+p.leaseCost:""}</div>
+                <div className="meta-text">Acquired {p.acquisitionYear} · Zoning: {p.zoning||"—"} · {p.cededLand!==false?"Crown or Government land":"Fee purchase, not counted by default"}{p.leaseEnd?" · Lease expires "+p.leaseEnd:""}{p.leaseCost!=null?" · Paid: $"+p.leaseCost:""}</div>
               </div>
 
               {/* Notes */}
@@ -805,7 +812,7 @@ export default function App(){
                     {p.cercla.contaminants&&p.cercla.contaminants.length>0&&<div style={{display:"flex",flexWrap:"wrap",gap:4,marginTop:4}}>
                       {p.cercla.contaminants.map(function(c,ci){return <span key={ci} className="tag" style={{color:T.textMuted}}>{c}</span>})}
                     </div>}
-                    {p.cercla.url&&<a href={p.cercla.url} target="_blank" rel="noopener noreferrer" className="src-link" style={{fontSize:fs(10),display:"inline-block",marginTop:6}}>EPA CERCLIS Record →</a>}
+                    {p.cercla.url&&<a href={p.cercla.url} target="_blank" rel="noopener noreferrer" className="src-link" style={{fontSize:fs(10),display:"inline-block",marginTop:6}}>EPA record</a>}
                   </div>
                 </div>
               })()}

@@ -1,5 +1,5 @@
 /**
- * parcels.js — Data layer for the Hawaiʻi Ceded Lands Back Rent Calculator
+ * parcels.js — Data layer for the Hawaiʻi Crown and Government Lands Back Rent Accounting
  *
  * All parcel acreages, rental benchmarks, CPI series, and primary source
  * references are maintained here, separate from the application logic.
@@ -41,7 +41,7 @@ export const PARCELS = [
     acquisitionMethod: "Presidential Executive Order 11167",
     startYear: 1964,
     cededLand: true,
-    notes: "EO 11167 (LBJ, Aug 15, 1964) set aside 84,057 ac of Crown Land of Humu'ula and Government Lands of Kaohe/Pu'uanahulu. Largest single federal seizure of ceded land. Contains 51,000-ac impact area with depleted uranium contamination.",
+    notes: "EO 11167 (LBJ, Aug 15, 1964) set aside 84,057 ac of Crown Land of Humu'ula and Government Lands of Kaohe/Pu'uanahulu. Largest single federal set-aside of Crown and Government land. The Legislative Reference Bureau (1969) reports this land was already held by the Department of Defense under Territorial permit at statehood; rent here is counted only from the 1964 order, which understates the period. LRB Table 9 prints 84,000.057 ac; the order's own text says 84,057. Contains 51,000-ac impact area with depleted uranium contamination.",
     zoning: "conservation",
     category: "federal",
     cercla: { epaId: "HI3214522234", siteNo: "0904485", npl: false, status: "Site Inspection Review Start Needed", contaminants: ["UXO", "depleted uranium", "range contaminants"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0904485" },
@@ -50,7 +50,7 @@ export const PARCELS = [
       { label: "Final EIS (2025)", url: "https://www.federalregister.gov/documents/2025/04/18/2025-06686/final-environmental-impact-statement-for-army-training-land-retention-at-phakuloa-training-area-in" },
       { label: "BLNR Rejects EIS (May 2025)", url: "https://dlnr.hawaii.gov/blog/2025/05/10/nr25-71/" },
       { label: "Record of Decision (Aug 2025)", url: "https://www.federalregister.gov/documents/2025/08/06/2025-14919/record-of-decision-for-army-training-land-retention-at-phakuloa-training-area-in-hawaii-id" },
-      { label: "1969 Historical Analysis, Table 9", url: "" },
+      { label: "LRB 1969 Historical Analysis, Table 9", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
     ],
   },
   {
@@ -64,7 +64,7 @@ export const PARCELS = [
     acquisitionMethod: "EO of July 20, 1899 (McKinley), retained per 5(d)",
     startYear: 1908,
     cededLand: true,
-    notes: "Established 1908 on ceded Crown/Government lands. Largest Army post in Hawaii. Home of 25th Infantry Division.",
+    notes: "Established 1908 on Crown and Government lands. Largest Army post in Hawaii. Home of 25th Infantry Division.",
     zoning: "military",
     category: "federal",
     cercla: { epaId: "HI2210020774", siteNo: "0902923", npl: "deleted", nplNote: "Deleted from NPL in 2000", status: "Completed", contaminants: ["TCE", "VOCs", "asbestos"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0902923" },
@@ -81,10 +81,10 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1887,
-    acquisitionMethod: "Ceded at annexation (1898), retained per 5(d)",
+    acquisitionMethod: "Taken at annexation (1898), retained per 5(d)",
     startYear: 1898,
     cededLand: true,
-    notes: "Pearl Harbor ceded 1887 (reciprocity treaty). Hickam est. 1935. 6 Superfund sites. Red Hill fuel spill contaminated drinking water (2021). Ke'awalau o Pu'uloa once supported 36+ fishponds. Acreage excludes Ford Island (counted separately).",
+    notes: "Harbor rights granted 1887 (reciprocity treaty); title to the shore lands is mixed and under review. Hickam est. 1935. 6 Superfund sites. Red Hill fuel spill contaminated drinking water (2021). Ke'awalau o Pu'uloa once supported 36+ fishponds. Acreage excludes Ford Island (counted separately).",
     zoning: "military",
     category: "federal",
     cercla: { epaId: "HI4170090076", siteNo: "0904481", npl: true, status: "Active — investigations and remedial actions ongoing across 18 Geographic Study Areas", contaminants: ["arsenic", "chlorinated solvents", "lead", "PAHs", "PCBs", "pesticides", "petroleum hydrocarbons", "PFAS"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0904481" },
@@ -103,8 +103,8 @@ export const PARCELS = [
     acquisitionYear: 1916,
     acquisitionMethod: "Purchased by US Navy 1916; enlarged to 441 ac by 1940 dredge fill",
     startYear: 1916,
-    cededLand: true,
-    notes: "Island inside Pearl Harbor. Originally 334 ac, enlarged to 441 ac with dredge fill. Site of Battleship Row. USS Arizona and USS Missouri memorials. Ancient Hawaiian name Moku'ume'ume ('isle of attraction').",
+    cededLand: false,
+    notes: "Purchased in fee by the Navy; not Crown or Government land, so it is left out of the default total. Island inside Pearl Harbor. Originally 334 ac, enlarged to 441 ac with dredge fill. Site of Battleship Row. USS Arizona and USS Missouri memorials. Ancient Hawaiian name Moku'ume'ume ('isle of attraction').",
     zoning: "military",
     category: "federal",
     sources: [
@@ -120,10 +120,10 @@ export const PARCELS = [
     confidence: "firm",
     tenure: "federal_owned",
     acquisitionYear: 1941,
-    acquisitionMethod: "Wartime seizure of ceded land, retained per 5(d)",
+    acquisitionMethod: "Wartime seizure of Crown land, retained per 5(d)",
     startYear: 1941,
     cededLand: true,
-    notes: "Mokapu Peninsula. Hundreds of iwi kupuna unearthed by military housing construction. Ceded Crown lands seized during WWII.",
+    notes: "Mokapu Peninsula. Hundreds of iwi kupuna unearthed by military housing construction. Crown lands seized during WWII.",
     zoning: "military",
     category: "federal",
     cercla: { epaId: "HI6170022762", siteNo: "0902919", npl: false, status: "Federal Facility-Lead Cleanup", contaminants: ["PCBs", "stormwater discharge violations"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0902919" },
@@ -139,10 +139,10 @@ export const PARCELS = [
     confidence: "firm",
     tenure: "federal_owned",
     acquisitionYear: 1922,
-    acquisitionMethod: "Federal reservation on ceded land, retained per 5(d)",
+    acquisitionMethod: "Federal reservation on Government land, retained per 5(d)",
     startYear: 1922,
     cededLand: true,
-    notes: "Adjacent to Schofield Barracks. Est. 1922 on ceded Government lands. Primary Army aviation facility.",
+    notes: "Adjacent to Schofield Barracks. Est. 1922 on Government lands. Primary Army aviation facility.",
     zoning: "military",
     category: "federal",
     cercla: { epaId: "HI3573028732", siteNo: "0902917", npl: false, status: "Federal Facility-Lead Cleanup", contaminants: ["PFAS"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0902917" },
@@ -158,7 +158,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1931,
-    acquisitionMethod: "Executive Order on ceded land, retained per 5(d)",
+    acquisitionMethod: "Executive Order on Crown and Government land, retained per 5(d)",
     startYear: 1931,
     cededLand: true,
     notes: "Ammunition storage. 1,356 ac improperly withdrawn from Hawaiian Home Lands. 1999 land swap gave DHHL only 580 ac at Barber's Point — net loss of 770 ac from Native land base.",
@@ -227,7 +227,7 @@ export const PARCELS = [
     cercla: { epaId: "HI7210022227", siteNo: "0900212", npl: false, status: "Active — UXO sweeps and PFAS assessment", contaminants: ["UXO", "RDX", "2,4-DNT", "2,6-DNT", "PFAS/AFFF"], url: "https://cumulis.epa.gov/supercpad/cursites/calinfo.cfm?id=0900212" },
     sources: [
       { label: "EO 11166 (1964)", url: "https://www.presidency.ucsb.edu/documents/executive-order-11166-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
-      { label: "1969 Historical Analysis, Table 9", url: "" },
+      { label: "LRB 1969 Historical Analysis, Table 9", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
       { label: "Malama Makua", url: "https://www.malamamakua.org/" },
       { label: "Noho Hewa", url: "https://nohohewa.com/occupied-areas/" },
     ],
@@ -240,7 +240,7 @@ export const PARCELS = [
     confidence: "firm",
     tenure: "federal_owned",
     acquisitionYear: 1917,
-    acquisitionMethod: "Federal reservation on ceded/HHCA land, retained per 5(d)",
+    acquisitionMethod: "Federal reservation on Government and Hawaiian Home land, retained per 5(d)",
     startYear: 1917,
     cededLand: true,
     notes: "Waimanalo beachfront. Includes land improperly withdrawn from Hawaiian Home Lands. Some of Oahu's most valuable beachfront.",
@@ -262,8 +262,8 @@ export const PARCELS = [
     acquisitionYear: 1906,
     acquisitionMethod: "US War Dept acquired 70+ ac in Kalia, Waikiki (1904-1906)",
     startYear: 1906,
-    cededLand: true,
-    notes: "Waikiki beachfront. Hale Koa Hotel (Armed Forces Recreation Center), Army Museum, Asia-Pacific Center for Security Studies. Among the most valuable beachfront real estate in the world. Originally purchased from Chun Afong estate for $28,000.",
+    cededLand: false,
+    notes: "Purchased in fee; not Crown or Government land, so it is left out of the default total. Waikiki beachfront. Hale Koa Hotel (Armed Forces Recreation Center), Army Museum, Asia-Pacific Center for Security Studies. Among the most valuable beachfront real estate in the world. Originally purchased from Chun Afong estate for $28,000.",
     zoning: "military",
     category: "federal",
     sources: [
@@ -280,7 +280,7 @@ export const PARCELS = [
     confidence: "firm",
     tenure: "federal_owned",
     acquisitionYear: 1956,
-    acquisitionMethod: "Federal reservation in volcanic crater, ceded land",
+    acquisitionMethod: "Federal reservation in volcanic crater, Government land",
     startYear: 1956,
     cededLand: true,
     notes: "524-ac volcanic crater. Joint Army-Navy housing for 2,600 families (11,500 people). Designed by Beverly Willis, 1974. Crater floor formerly filled with gun/cannon shells.",
@@ -302,7 +302,7 @@ export const PARCELS = [
     acquisitionMethod: "Camp Kawaihapai est. 1922 (67 ac); expanded to 650 ac by 1946",
     startYear: 1922,
     cededLand: true,
-    notes: "North Shore. Army airfield, 9,000-ft runway. HDOT leases 272 ac for civilian glider/skydiving operations. 50-year lease signed July 2024. Originally Camp Kawaihapai (communications station).",
+    notes: "LRB Table 11-A (1969) lists fee simple parcels at this installation; title under review. North Shore. Army airfield, 9,000-ft runway. HDOT leases 272 ac for civilian glider/skydiving operations. 50-year lease signed July 2024. Originally Camp Kawaihapai (communications station).",
     zoning: "military",
     category: "federal",
     sources: [
@@ -339,7 +339,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1907,
-    acquisitionMethod: "Federal reservation on ceded land, retained per 5(d)",
+    acquisitionMethod: "Federal reservation on Government land, retained per 5(d)",
     startYear: 1907,
     cededLand: true,
     notes: "Moanalua ridge. Largest military hospital in the Pacific. Distinctive pink building visible from most of Honolulu. Originally part of Fort Shafter reservation.",
@@ -357,7 +357,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1942,
-    acquisitionMethod: "Wartime seizure on ceded land, retained per 5(d)",
+    acquisitionMethod: "Wartime seizure, retained per 5(d)",
     startYear: 1942,
     cededLand: true,
     notes: "North of Wahiawa. 600+ family housing units. Home to 125th Signal Battalion. Surrounded by former pineapple fields.",
@@ -376,10 +376,10 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1941,
-    acquisitionMethod: "Wartime expansion of Pearl Harbor complex, ceded land",
+    acquisitionMethod: "Wartime expansion of Pearl Harbor complex",
     startYear: 1941,
     cededLand: true,
-    notes: "Navy housing area at entrance to Pearl Harbor. Pu'uloa was one of the most productive fishpond regions in pre-contact Hawaii.",
+    notes: "LRB Table 11-A (1969) lists fee simple parcels at this installation; title under review. Navy housing area at entrance to Pearl Harbor. Pu'uloa was one of the most productive fishpond regions in pre-contact Hawaii.",
     zoning: "military",
     category: "federal",
     sources: [
@@ -394,10 +394,10 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1940,
-    acquisitionMethod: "WWII-era underground fuel storage on ceded land",
+    acquisitionMethod: "WWII-era underground fuel storage",
     startYear: 1940,
     cededLand: true,
-    notes: "20 underground steel-lined tanks holding 250M gallons of fuel. Nov 2021 fuel leak contaminated Oahu drinking water for ~93,000 people. Defueling completed 2024. Facility to be permanently closed.",
+    notes: "LRB Table 11-A (1969) lists fee simple parcels at this installation; title under review. 20 underground steel-lined tanks holding 250M gallons of fuel. Nov 2021 fuel leak contaminated Oahu drinking water for ~93,000 people. Defueling completed 2024. Facility to be permanently closed.",
     zoning: "military",
     category: "federal",
     cercla: { epaId: "HI4170090076", siteNo: "0904481", npl: true, nplNote: "Part of Pearl Harbor Naval Complex NPL site", status: "Active — defueling completed 2024, permanent closure pending", contaminants: ["jet fuel (JP-5)", "petroleum hydrocarbons", "PFAS"], url: "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0904481" },
@@ -413,7 +413,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1942,
-    acquisitionMethod: "Wartime seizure on ceded land",
+    acquisitionMethod: "Wartime seizure",
     startYear: 1942,
     cededLand: true,
     notes: "Ammunition storage facility in central Oahu.",
@@ -431,7 +431,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1942,
-    acquisitionMethod: "WWII-era tunnel facility on ceded land, retained per 5(d)",
+    acquisitionMethod: "WWII-era tunnel facility, retained per 5(d)",
     startYear: 1942,
     cededLand: true,
     notes: "Underground intelligence facility. Originally WWII-era tunnel complex. Now operated by NSA.",
@@ -449,7 +449,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1958,
-    acquisitionMethod: "Federal reservation on ceded land",
+    acquisitionMethod: "Federal reservation on Government land",
     startYear: 1958,
     cededLand: true,
     notes: "Air Force satellite tracking facility at Ka'ena Point, western tip of Oahu. Adjacent to Ka'ena Point State Park / Natural Area Reserve with endangered Hawaiian monk seals and Laysan albatross.",
@@ -486,7 +486,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1942,
-    acquisitionMethod: "Wartime seizure, ceded land",
+    acquisitionMethod: "Wartime seizure",
     startYear: 1942,
     cededLand: true,
     notes: "Army landing site and logistics facility. Used for equipment transport to Pohakuloa Training Area via Saddle Road.",
@@ -504,7 +504,7 @@ export const PARCELS = [
     confidence: "approx",
     tenure: "federal_owned",
     acquisitionYear: 1942,
-    acquisitionMethod: "Wartime seizure, ceded land",
+    acquisitionMethod: "Wartime seizure",
     startYear: 1942,
     cededLand: true,
     notes: "Army facility in Hilo. Home to Army Reserve and National Guard units.",
@@ -666,7 +666,7 @@ export const PARCELS = [
     zoning: "conservation",
     category: "leased",
     sources: [
-      { label: "1969 Historical Analysis, Table 9", url: "" },
+      { label: "LRB 1969 Historical Analysis, Table 9", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
       { label: "DLNR 2026 Leg Report", url: "https://files.hawaii.gov/dlnr/reports-to-the-legislature/2026/LD26-Comprehensive-Economic-Analysis-of-All-Military-Leased-Lands-FY25.pdf" },
     ],
   },
@@ -687,7 +687,7 @@ export const PARCELS = [
     zoning: "military",
     category: "leased",
     sources: [
-      { label: "1969 Historical Analysis, Table 9", url: "" },
+      { label: "LRB 1969 Historical Analysis, Table 9", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
       { label: "DLNR 2026 Leg Report", url: "https://files.hawaii.gov/dlnr/reports-to-the-legislature/2026/LD26-Comprehensive-Economic-Analysis-of-All-Military-Leased-Lands-FY25.pdf" },
     ],
   },
@@ -698,6 +698,9 @@ export const PARCELS = [
 // ═══════════════════════════════════════════════════════════════════════
 
 export const BENCHMARKS = {
+  truecost_kwajalein: { label: "True Cost report, low: Kwajalein lease", rate: 11807, source: "Vine, The True Cost of the U.S. Military in Hawaiʻi (2026), ch. 8: 2003 Kwajalein lease, 2025 dollars. The report treats this as a floor." },
+  truecost_navy: { label: "True Cost report, middle: Navy land sales", rate: 18193, source: "Vine (2026), ch. 8: Navy land sales in Hawaiʻi 2013-2019 at a 3% rent-to-value ratio, 2025 dollars." },
+  truecost_okinawa: { label: "True Cost report, high: Okinawa purchase", rate: 48155, source: "Vine (2026), ch. 8: Japan's purchase of base land on Okinawa at a 3% rent-to-value ratio, 2025 dollars. The report's preferred estimate." },
   conservation_low: { label: "Pasture (HI DoA 2024)", rate: 8.7, source: "HI Dept of Agriculture, 2024 avg cash rent for pasture: $8.70/ac" },
   agricultural: { label: "Cropland (HI DoA 2024)", rate: 326, source: "HI Dept of Agriculture, 2024 avg cash rent for cropland: $326/ac" },
   agricultural_irrigated: { label: "Irrigated Cropland (HI DoA 2024)", rate: 452, source: "HI Dept of Agriculture, 2024 avg cash rent for irrigated cropland: $452/ac" },
@@ -735,7 +738,8 @@ export const CPI = {
 // ═══════════════════════════════════════════════════════════════════════
 
 export const PRIMARY_SOURCES = [
-  { label: "1969 Public Land Policy in Hawaii: An Historical Analysis — Table 9", url: "" },
+  { label: "Legislative Reference Bureau, Public Land Policy in Hawaii: An Historical Analysis (Report No. 5, 1969)", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
+  { label: "Institute for Policy Studies, The True Cost of the U.S. Military in Hawaiʻi (May 2026)", url: "https://www.ips-dc.org/report-true-cost-of-u-s-military-bases-in-hawaii/" },
   { label: "EO 11167: PTA (84,057 ac)", url: "https://www.presidency.ucsb.edu/documents/executive-order-11167-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
   { label: "EO 11166: Makua (3,236 ac)", url: "https://www.presidency.ucsb.edu/documents/executive-order-11166-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
   { label: "EO 11165: Fort Shafter", url: "https://www.presidency.ucsb.edu/documents/executive-order-11165-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
@@ -759,14 +763,41 @@ export const PRIMARY_SOURCES = [
 // ═══════════════════════════════════════════════════════════════════════
 
 export const CATEGORIES = [
-  { key: "federal", heading: "Federal-Owned Seized Ceded Lands", color: "#b44" },
-  { key: "leased", heading: "State-Leased Ceded Lands ($1 / 65 years)", color: "#c8a96e" },
-  { key: "returned", heading: "Returned Lands (Historical)", color: "#668" },
-  { key: "custom", heading: "Custom Parcels", color: "#6a8" },
+  { key: "federal", heading: "Set aside for federal use", color: "#a3262a" },
+  { key: "leased", heading: "Leased from the State in 1964 at $1 per lease", color: "#8a5a00" },
+  { key: "returned", heading: "Returned lands", color: "#4a5a78" },
+  { key: "custom", heading: "Custom parcels", color: "#2f6b4f" },
 ];
 
-export const CATEGORY_COLORS = { federal: "#b44", leased: "#c8a96e", returned: "#668", custom: "#6a8" };
-export const CATEGORY_LABELS = { federal: "FEDERAL-OWNED", leased: "STATE LEASE", returned: "RETURNED", custom: "CUSTOM" };
+export const CATEGORY_COLORS = { federal: "#a3262a", leased: "#8a5a00", returned: "#4a5a78", custom: "#2f6b4f" };
+export const CATEGORY_LABELS = { federal: "Set aside", leased: "State lease", returned: "Returned", custom: "Custom" };
 
 // Convenience: all built-in parcel IDs for default selection
 export const ALL_PARCEL_IDS = PARCELS.map(function (p) { return p.id; });
+
+// Default selection: Crown and Government lands only (fee purchases left out)
+export const DEFAULT_PARCEL_IDS = PARCELS.filter(function (p) { return p.cededLand !== false; }).map(function (p) { return p.id; });
+
+// ═══════════════════════════════════════════════════════════════════════
+// LEGISLATIVE REFERENCE BUREAU BASELINE (Report No. 5, 1969, Part II)
+// Figures transcribed from the scanned report; verify against the printed
+// tables before citing.
+// ═══════════════════════════════════════════════════════════════════════
+
+export const LRB = {
+  url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf",
+  setAsideAtStatehood: 287078.44,   // all federal set-asides, 1959
+  nationalParks: 227972,            // portion of the above in national parks
+  permitAtStatehood: 117412.74,     // held by Defense under Territorial permit or license
+  setAside1964: 87236.557,          // permit land set aside by EO 11165-11167
+  leasedBack1964: 30176.185,        // permit land leased back at $1 per lease
+  setAsideAfter1964: 145746.96,     // set-aside land in federal ownership, Aug 21, 1964
+  feeSimple: 28234.73,              // purchased, condemned or donated after annexation
+};
+
+export const TRUE_COST = {
+  url: "https://www.ips-dc.org/report-true-cost-of-u-s-military-bases-in-hawaii/",
+  leasedBackRentLow: 32.8e9,
+  leasedBackRentHigh: 133.7e9,
+  rentPerAcre: { low: 11807, mid: 18193, high: 48155 },
+};

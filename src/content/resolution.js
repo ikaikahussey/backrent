@@ -1,0 +1,40 @@
+// Text of the draft concurrent resolution. Edit here; the page renders from this file.
+export const RESOLUTION = {
+  status: "Draft for public comment. Not yet introduced.",
+  revised: "December 31, 2026",
+  chamber: "HOUSE OF REPRESENTATIVES",
+  legislature: "THIRTY-FOURTH LEGISLATURE, 2027",
+  state: "STATE OF HAWAIʻI",
+  number: "H.C.R. NO.",
+  kind: "HOUSE CONCURRENT RESOLUTION",
+  caption:
+    "DEMANDING THAT THE UNITED STATES ACCOUNT FOR AND PAY BACK RENT ON CROWN AND GOVERNMENT LANDS TAKEN, SEIZED, SET ASIDE, OR HELD UNDER PERMIT FOR MILITARY USE DURING THE TERRITORIAL PERIOD AND RETAINED UNDER FEDERAL CONTROL.",
+  whereas: [
+    "by the Joint Resolution of July 7, 1898 (30 Stat. 750), the United States took approximately 1.8 million acres of the Crown and Government lands of the Hawaiian Kingdom, and that Joint Resolution required that revenues from those lands be used solely for the benefit of the inhabitants of the Hawaiian Islands",
+    "the taking of these lands for military use began at once, with more than 15,000 acres on Oʻahu reserved for the Army by executive order on July 20, 1899, and section 91 of the Organic Act of 1900 (31 Stat. 141) thereafter allowed these lands to be taken for the uses of the United States by direction of the President or the Governor of the Territory",
+    "between 1898 and 1959 lands were taken, seized, or set aside for military use by executive order, proclamation, permit, and martial law, and the historical record shows no rent paid to the Territory for their use",
+    "Public Law 103-150 (1993) acknowledges that these lands were taken without the consent of, or compensation to, the Native Hawaiian people or their sovereign government",
+    "the Legislative Reference Bureau reported in 1969 that at statehood the Department of Defense held 117,412.74 acres of these lands under nothing more than a permit, license, or permission of the Territory, in addition to lands already set aside for federal use",
+    "in 1964, acting under section 5(d) of the Admission Act (Public Law 86-3), the President set aside 87,236 acres of those permit lands by Executive Orders 11165, 11166, and 11167, including approximately 84,000 acres at Pōhakuloa, and the remaining 30,176 acres were leased to the United States for sixty-five years at $1 per lease, on terms the Bureau reported the State was forced to accept",
+    "the Bureau counted 145,746.96 acres of set-aside land in federal ownership on August 21, 1964, and Public Law 88-233 (1963) provides for the return of such lands to the State when no longer needed, yet the United States has paid no rent for their use",
+    "section 5(f) of the Admission Act establishes the public trust purposes for which these lands and their proceeds are held, including the betterment of the conditions of native Hawaiians",
+    "\"The True Cost of the U.S. Military in Hawaiʻi\" (Institute for Policy Studies, May 2026) estimates unpaid back rent on the lands leased in 1964 alone at $32.8 billion to $133.7 billion in 2025 dollars, exclusive of environmental cleanup, and offers no accounting for the far larger acreage set aside",
+    "applying that report's per-acre rental values to the 145,746.96 acres of set-aside land yields an estimate of approximately $114 billion to $463 billion in 2025 dollars for the years since statehood, an estimate that the accounting requested in this Concurrent Resolution would refine",
+    "the expiration of the 1964 leases in 2029 and 2030 requires a full accounting of all military-controlled lands, not only the leased lands",
+  ],
+  resolved: [
+    "BE IT RESOLVED by the House of Representatives of the Thirty-fourth Legislature of the State of Hawaiʻi, Regular Session of 2027, the Senate concurring, that this body demands that the United States pay back rent, at fair market value and adjusted for inflation to the date of payment, for all Crown and Government lands taken, seized, set aside, or held under permit for military use during the Territorial period and retained under federal control, from the date of each taking",
+    "BE IT FURTHER RESOLVED that the Secretary of Defense is requested to deliver to the Legislature, no later than twenty days before the convening of the Regular Session of 2028, an inventory of those lands by parcel, acreage, date and instrument of taking, and current use",
+    "BE IT FURTHER RESOLVED that payment is demanded to be made to the public land trust for the purposes of section 5(f) of the Admission Act, including the pro rata share for native Hawaiians, and that no payment be treated as consideration for any new lease, extension, or retention of land",
+    "BE IT FURTHER RESOLVED that the Attorney General is requested to report to the Legislature on the legal avenues available to recover the amounts owed, and the Department of Land and Natural Resources is requested to prepare an independent valuation",
+    "BE IT FURTHER RESOLVED that lands no longer needed are demanded to be returned to the State under Public Law 88-233, remediated at federal expense",
+    "BE IT FURTHER RESOLVED that certified copies of this Concurrent Resolution be transmitted to the President of the United States, the Secretary of Defense, the Secretaries of the Army, Navy, and Air Force, the Secretary of the Interior, the President of the United States Senate, the Speaker of the United States House of Representatives, the members of Hawaiʻi's congressional delegation, the Governor, the Attorney General, the Chairperson of the Board of Land and Natural Resources, and the Chairperson of the Board of Trustees of the Office of Hawaiian Affairs",
+  ],
+  sources: [
+    { label: "Legislative Reference Bureau, Public Land Policy in Hawaii: An Historical Analysis (Report No. 5, 1969), Part II and Table 9", url: "https://lrb.hawaii.gov/wp-content/uploads/1969_PublicLandPolicyInHawaii_AnHistoricalAnalysis.pdf" },
+    { label: "Institute for Policy Studies, The True Cost of the U.S. Military in Hawaiʻi (May 2026), chapter 8", url: "https://www.ips-dc.org/report-true-cost-of-u-s-military-bases-in-hawaii/" },
+    { label: "Executive Order 11167 (Pōhakuloa), August 15, 1964", url: "https://www.presidency.ucsb.edu/documents/executive-order-11167-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
+    { label: "Executive Order 11166 (Mākua), August 15, 1964", url: "https://www.presidency.ucsb.edu/documents/executive-order-11166-setting-aside-for-the-use-the-united-states-certain-public-lands-and" },
+    { label: "Public Law 103-150, the Apology Resolution (1993)", url: "https://www.congress.gov/bill/103rd-congress/senate-joint-resolution/19/text" },
+  ],
+};

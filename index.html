@@ -3,19 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Back Rent Computation — Federal-Seized Ceded Lands, Hawaiʻi</title>
-    <meta name="description" content="Financial model for computing back rent owed on federal-seized and state-leased ceded public trust lands in the State of Hawaiʻi. Data sourced from Executive Orders, DLNR records, HMLUMP 2021, and the 1969 Historical Analysis." />
-    <meta property="og:title" content="Back Rent Computation — Hawaiʻi Ceded Lands" />
-    <meta property="og:description" content="Compute back rent owed on 197,000+ acres of federal-occupied Hawaiian Crown and Government lands." />
+    <title>Back rent on Crown and Government lands | Office of Representative Ikaika Hussey</title>
+    <meta name="description" content="A draft concurrent resolution demanding that the United States account for and pay back rent on Crown and Government lands held for military use in Hawaiʻi, with the accounting behind it and a community sign-on. From the Office of Representative Ikaika Hussey, House District 29." />
+    <meta property="og:title" content="Back rent on Crown and Government lands" />
+    <meta property="og:description" content="Draft resolution, parcel-by-parcel accounting, and community sign-on. Office of Representative Ikaika Hussey, House District 29." />
     <meta property="og:type" content="website" />
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { background: #0d0d0d; transition: background 0.2s; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>This site needs JavaScript. To reach the Office of Representative Ikaika Hussey, call 808-586-6050 or email rephussey@capitol.hawaii.gov.</noscript>
+    <!-- Static copy of the sign-on form so Netlify Forms registers it at build time. The live form is rendered by React. -->
+    <form name="sign-on" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="sign_as" />
+      <input name="name" />
+      <input name="organization" />
+      <input name="title" />
+      <input name="community" />
+      <input name="email" type="email" />
+      <input name="list_publicly" />
+      <textarea name="comment"></textarea>
+    </form>
     <script type="module" src="/src/main.jsx"></script>
-    <footer>Assembled by Ikaika Hussey. <a href="mailto:ikaikahussey@gmail.com">Email</a> with suggestions for improvement. <a href="https://github.com/ikaikahussey/backrent">Pull requests accepted.</a></footer>
   </body>
 </html>

@@ -354,7 +354,7 @@ export default function App(){
       <header style={{padding:"36px 32px 20px"}}>
         <div style={{maxWidth:956,margin:"0 auto"}}>
           <h1 style={{fontFamily:T.fontDisplay,fontSize:34,fontWeight:500,color:T.text,margin:0,letterSpacing:"-0.01em"}}>The accounting</h1>
-          <p style={{color:T.textMuted,fontSize:17,marginTop:10,lineHeight:1.55,maxWidth:"68ch"}}>A parcel-by-parcel estimate of rent unpaid on Crown and Government lands held for military use. Choose a rental rate and a method; every figure links to its source. Rates are in 2025 dollars.</p>
+          <p style={{color:T.textMuted,fontSize:17,marginTop:10,lineHeight:1.55,maxWidth:"68ch"}}>This page estimates, parcel by parcel, the rent unpaid on Crown and Government lands held for military use. You can choose the rental rate and the method, and every figure is stated in 2025 dollars and linked to its source.</p>
           <table className="lrb-table" style={{marginTop:22,borderCollapse:"collapse",width:"100%",maxWidth:760,fontSize:15,color:T.text}}>
             <caption style={{textAlign:"left",color:T.textMuted,fontSize:14,paddingBottom:8}}>How this inventory compares with the Legislative Reference Bureau's 1969 count (<a className="src-link" href={LRB.url} target="_blank" rel="noopener noreferrer">Report No. 5, Part II</a>)</caption>
             <thead><tr><th>Category</th><th>LRB, acres</th><th>This inventory, acres</th></tr></thead>
@@ -364,7 +364,7 @@ export default function App(){
               <tr><td>Fee simple (purchased, condemned or donated)</td><td>{Math.round(LRB.feeSimple).toLocaleString()}</td><td>{PARCELS.filter(function(p){return p.cededLand===false}).reduce(function(a,p){return a+p.acres},0).toLocaleString()} listed, not counted</td></tr>
             </tbody>
           </table>
-          <p style={{color:T.textFaint,fontSize:14,marginTop:8,maxWidth:"68ch",lineHeight:1.5}}>The inventory is incomplete: it does not yet account for every set-aside acre the Bureau counted. Parcels flagged "title under review" may include fee land.</p>
+          <p style={{color:T.textFaint,fontSize:14,marginTop:8,maxWidth:"68ch",lineHeight:1.5}}>The inventory is incomplete because it does not yet account for every set-aside acre the Bureau counted, and parcels flagged "title under review" may include fee land.</p>
         </div>
         <style>{".lrb-table th,.lrb-table td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid "+T.border+";font-variant-numeric:tabular-nums}.lrb-table th{font-weight:600;font-size:13px;color:"+T.textMuted+"}.lrb-table td:nth-child(n+2),.lrb-table th:nth-child(n+2){text-align:right;padding-right:0;padding-left:14px;white-space:nowrap}"}</style>
       </header>
@@ -441,7 +441,7 @@ export default function App(){
                   <option value="cpi">Historic dollars (CPI-U), no interest</option>
                   <option value="compound">Historic dollars with compound interest</option>
                 </select>
-                <div style={{color:T.textFaintest,fontSize:fs(10),marginTop:4}}>{method==="simple"?"The same real rent every year. This is the method used in the True Cost report.":method==="cpi"?"Each year's rent restated in that year's dollars, then added up. A floor: it ignores the time value of money.":"Each year's rent in that year's dollars, carried forward to today at the interest rate below."}</div>
+                <div style={{color:T.textFaintest,fontSize:fs(10),marginTop:4}}>{method==="simple"?"This applies the same real rent every year, which is the method used in the True Cost report.":method==="cpi"?"This restates each year's rent in that year's dollars and adds the years up, which gives a floor because it ignores the time value of money.":"This restates each year's rent in that year's dollars and carries it forward to today at the interest rate below."}</div>
               </div>
             </div>
             {rateKey==="custom"&&<div style={{marginBottom:16}}><label style={L}>Custom Rate ($/acre/year)</label><input style={Object.assign({},I,{width:160})} type="number" value={customRate} onChange={function(e){setCustomRate(parseFloat(e.target.value)||0)}}/></div>}
@@ -589,10 +589,10 @@ export default function App(){
         <section id="section-methodology" style={{scrollMarginTop:52}}>
           <h3 style={{color:T.accent,fontSize:fs(12),letterSpacing:"0.15em",textTransform:"uppercase",marginBottom:12}}>Methodology & Sources</h3>
           <div style={{background:T.bgAlt,border:"1px solid "+T.border,padding:20,color:T.textFaint,fontSize:fs(12),lineHeight:1.7}}>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Acreage.</strong> The 1964 set-asides and leases follow Table 9 of the Legislative Reference Bureau's "Public Land Policy in Hawaii: An Historical Analysis" (Report No. 5, 1969): EO 11167 (Pōhakuloa; the order says 84,057 ac, Table 9 prints 84,000.057), EO 11166 (Mākua, 3,236 ac), EO 11165 (Fort Shafter, 0.5 ac); leases at Lualualei (57.8 ac), Mākua (1,509.6 ac), Pōhakuloa (22,971 ac), Kawailewa (4,401.4 ac), Kahuku (1,150 ac) and Kuaokalā (86.4 ac). The Bureau counted 117,412.74 acres held by the Department of Defense under Territorial permit at statehood, and 145,746.96 acres of set-aside land in federal ownership on August 21, 1964. Installation acreages for the older reservations come from base records and secondary sources and are marked firm or approximate.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Acreage.</strong> The 1964 set-asides and leases follow Table 9 of the Legislative Reference Bureau's "Public Land Policy in Hawaii: An Historical Analysis" (Report No. 5, 1969): EO 11167 (Pōhakuloa; the order says 84,057 ac, Table 9 prints 84,000.057), EO 11166 (Mākua, 3,236 ac), EO 11165 (Fort Shafter, 0.5 ac); leases at Lualualei (57.8 ac), Mākua (1,509.6 ac), Pōhakuloa (22,971 ac), Kawailewa (4,401.4 ac), Kahuku (1,150 ac) and Kuaokalā (86.4 ac). The Bureau counted 117,412.74 acres held by the Department of Defense under Territorial permit at statehood, and 145,746.96 acres of set-aside land in federal ownership on August 21, 1964. Installation acreages for the older reservations come from base records and secondary sources and are marked as firm or approximate.</p>
             <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Rental rates.</strong> The default rates are the three per-acre values in chapter 8 of "The True Cost of the U.S. Military in Hawaiʻi" (Institute for Policy Studies, 2026). Lower benchmarks from Hawaiʻi Department of Agriculture cash rents and cap-rate analysis are offered for comparison. All rates are treated as 2025 dollars.</p>
             <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Method.</strong> The default holds rent constant in 2025 dollars. The historic-dollar methods restate each year's rent with BLS CPI-U (1982-84=100; 2025-2026 projected), with or without compound interest.</p>
-            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Limitations.</strong> These are estimates, not an appraisal or legal advice. Does not account for remediation costs, cultural destruction, UXO clearance, depleted uranium, Red Hill damages, or ecological losses.</p>
+            <p style={{margin:"0 0 12px"}}><strong style={{color:T.methodBg}}>Limitations.</strong> These are estimates, not an appraisal or legal advice, and they do not account for remediation costs, cultural destruction, UXO clearance, depleted uranium, Red Hill damages, or ecological losses.</p>
             <div style={{marginTop:16,borderTop:"1px solid "+T.borderLight,paddingTop:12}}>
               <div style={{color:T.methodBg,fontSize:fs(11),fontWeight:600,marginBottom:8}}>PRIMARY SOURCE DOCUMENTS</div>
               <div style={{display:"flex",flexDirection:"column",gap:4}}>

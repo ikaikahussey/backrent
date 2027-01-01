@@ -698,9 +698,9 @@ export const PARCELS = [
 // ═══════════════════════════════════════════════════════════════════════
 
 export const BENCHMARKS = {
-  truecost_kwajalein: { label: "True Cost report, low: Kwajalein lease", rate: 11807, source: "Vine, The True Cost of the U.S. Military in Hawaiʻi (2026), ch. 8: 2003 Kwajalein lease, 2025 dollars. The report treats this as a floor." },
-  truecost_navy: { label: "True Cost report, middle: Navy land sales", rate: 18193, source: "Vine (2026), ch. 8: Navy land sales in Hawaiʻi 2013-2019 at a 3% rent-to-value ratio, 2025 dollars." },
-  truecost_okinawa: { label: "True Cost report, high: Okinawa purchase", rate: 48155, source: "Vine (2026), ch. 8: Japan's purchase of base land on Okinawa at a 3% rent-to-value ratio, 2025 dollars. The report's preferred estimate." },
+  truecost_kwajalein: { label: "True Cost report, low: Kwajalein lease", rate: 11807, source: "Vine, The True Cost of the U.S. Military in Hawaiʻi (2026), ch. 8: the 2003 Kwajalein lease in 2025 dollars, which the report treats as a floor." },
+  truecost_navy: { label: "True Cost report, middle: Navy land sales", rate: 18193, source: "Vine (2026), ch. 8: Navy land sales in Hawaiʻi from 2013 to 2019 at a 3% rent-to-value ratio, in 2025 dollars." },
+  truecost_okinawa: { label: "True Cost report, high: Okinawa purchase", rate: 48155, source: "Vine (2026), ch. 8: Japan's purchase of base land on Okinawa at a 3% rent-to-value ratio, in 2025 dollars, which is the report's preferred estimate." },
   conservation_low: { label: "Pasture (HI DoA 2024)", rate: 8.7, source: "HI Dept of Agriculture, 2024 avg cash rent for pasture: $8.70/ac" },
   agricultural: { label: "Cropland (HI DoA 2024)", rate: 326, source: "HI Dept of Agriculture, 2024 avg cash rent for cropland: $326/ac" },
   agricultural_irrigated: { label: "Irrigated Cropland (HI DoA 2024)", rate: 452, source: "HI Dept of Agriculture, 2024 avg cash rent for irrigated cropland: $452/ac" },

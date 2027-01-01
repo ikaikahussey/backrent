@@ -39,7 +39,7 @@ export default function SignOn(props) {
       {state === "sent" ? (
         <div className="notice" role="status">
           <h2>Your sign-on was received</h2>
-          <p>Thank you, {f.name.trim()}. This office reviews each sign-on before listing it{f.list_publicly ? "" : "; you asked not to be listed publicly, so your name will not appear"}.</p>
+          <p>Thank you, {f.name.trim()}. This office reviews each sign-on before listing it{f.list_publicly ? "" : ", and because you asked not to be listed publicly, your name will not appear"}.</p>
           <p><a href="/resolution" onClick={go("/resolution")}>Return to the resolution</a></p>
         </div>
       ) : (
@@ -77,7 +77,7 @@ export default function SignOn(props) {
 
           <div className="field">
             <label htmlFor="f-email">Email</label>
-            <p className="hint" id="h-email">Not published. Used to confirm your sign-on and to contact you about this resolution.</p>
+            <p className="hint" id="h-email">Your email is not published; this office uses it to confirm your sign-on and to contact you about this resolution.</p>
             <input id="f-email" name="email" type="email" autoComplete="email" value={f.email} onChange={set("email")} aria-invalid={!!problems.email} aria-describedby={"h-email" + (problems.email ? " e-email" : "")} />
             {problems.email && <p className="error" id="e-email">{problems.email}</p>}
           </div>
@@ -89,7 +89,7 @@ export default function SignOn(props) {
 
           <label className="choice"><input type="checkbox" name="list_publicly" checked={f.list_publicly} onChange={set("list_publicly")} /> List {isOrg ? "the organization" : "my name"} publicly on this page</label>
 
-          {state === "failed" && <p className="error" role="alert">Your sign-on was not sent. Check your connection and try again, or email <a href={"mailto:" + OFFICE.email}>{OFFICE.email}</a>.</p>}
+          {state === "failed" && <p className="error" role="alert">Your sign-on was not sent, so please check your connection and try again, or email <a href={"mailto:" + OFFICE.email}>{OFFICE.email}</a>.</p>}
           <p><button className="button" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Sign on"}</button></p>
         </form>
       )}
@@ -97,7 +97,7 @@ export default function SignOn(props) {
       <section aria-labelledby="signers">
         <h2 id="signers">Who has signed</h2>
         {SIGNATORIES.length === 0 ? (
-          <p>No names are listed yet. Sign-ons are reviewed by this office before they appear here.</p>
+          <p>No names are listed yet because this office reviews each sign-on before it appears here.</p>
         ) : (
           <div>
             {orgs.length > 0 && <div><h3>Organizations ({orgs.length})</h3><ul className="signers">{orgs.map(function (s, i) { return <li key={i}>{s.organization || s.name}{s.community ? ", " + s.community : ""}</li>; })}</ul></div>}

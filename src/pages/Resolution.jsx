@@ -5,7 +5,7 @@ export default function Resolution(props) {
   return (
     <div className="page">
       <h1>Draft concurrent resolution</h1>
-      <p className="lede">{R.status} Last revised {R.revised}. Comments and corrections are welcome before introduction.</p>
+      <p className="lede">This draft was last revised on {R.revised}, has not been introduced, and is open to comments and corrections.</p>
       <p className="no-print">
         <a className="button" href="/sign-on" onClick={go("/sign-on")}>Sign on to this resolution</a>{" "}
         <button className="button secondary" type="button" onClick={function () { window.print(); }}>Print or save as PDF</button>
@@ -37,7 +37,7 @@ export default function Resolution(props) {
         <ul className="sources">
           {R.sources.map(function (s, i) { return <li key={i}><a href={s.url}>{s.label}</a></li>; })}
         </ul>
-        <p className="fine">Acreage figures were transcribed from a scan of the 1969 report and are being checked against the printed tables. The dollar estimate in the tenth clause is this office's calculation; the method is shown in <a href="/accounting" onClick={go("/accounting")}>the accounting</a>.</p>
+        <p className="fine">Acreage figures were transcribed from a scan of the 1969 report and are being checked against the printed tables, and the dollar estimate in the tenth clause is this office's calculation, with the method shown in <a href="/accounting" onClick={go("/accounting")}>the accounting</a>.</p>
       </section>
     </div>
   );

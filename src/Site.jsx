@@ -81,7 +81,7 @@ export default function Site() {
           <div>
             <p>Phone <a href={"tel:+1" + OFFICE.phone.replace(/-/g, "")}>{OFFICE.phone}</a><br />
               Email <a href={"mailto:" + OFFICE.email}>{OFFICE.email}</a></p>
-            <p>The resolution on this site is a draft for public comment. It has not been introduced, and the figures are estimates under review.</p>
+            <p>The resolution on this site is a draft for public comment that has not been introduced, and its figures are estimates under review.</p>
             <p>Corrections are welcome by email or as a <a href={OFFICE.repo}>pull request</a>.</p>
           </div>
         </div>

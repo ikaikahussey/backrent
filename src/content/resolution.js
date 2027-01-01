@@ -1,6 +1,6 @@
 // Text of the draft concurrent resolution. Edit here; the page renders from this file.
 export const RESOLUTION = {
-  status: "Draft for public comment. Not yet introduced.",
+  status: "This draft is open for public comment and has not been introduced.",
   revised: "December 31, 2026",
   chamber: "HOUSE OF REPRESENTATIVES",
   legislature: "THIRTY-FOURTH LEGISLATURE, 2027",
